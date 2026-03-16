@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행복을 위한 발걸음</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-deco deco-1"></div>
+  <div class="bg-deco deco-2"></div>
+  <div class="bg-deco deco-3"></div>
+
+  <main class="app">
+    <!-- 1. 인트로 페이지 -->
+    <section class="screen screen-intro active" id="introScreen">
+      <div class="intro-wrap">
+        <p class="eyebrow">따뜻한 마음을 담아</p>
+        <h1 class="main-title">행복을 위한 발걸음</h1>
+        <p class="sub-text">
+          작은 다짐이 모여 큰 기쁨이 되어요.<br />
+          편지를 꺼내 설문을 작성해 주세요.
+        </p>
+
+        <div class="envelope-scene" id="envelopeScene">
+          <div class="envelope" id="introEnvelope">
+            <div class="letter-slot">
+              <div class="letter-preview">
+                <div class="letter-preview-inner">
+                  <span>행복을 위한 발걸음</span>
+                </div>
+              </div>
+            </div>
+            <div class="envelope-back"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="startBtn" type="button">작성하기</button>
+      </div>
+    </section>
+
+    <!-- 2. 메인 페이지 -->
+    <section class="screen screen-form" id="formScreen">
+      <div class="letter-sheet" id="letterSheet">
+        <div class="paper-tape tape-left"></div>
+        <div class="paper-tape tape-right"></div>
+
+        <div class="sheet-header">
+          <p class="sheet-kicker">Survey Letter</p>
+          <h2>행복을 위한 발걸음</h2>
+          <p class="sheet-desc">아래 항목을 천천히 작성해 주세요.</p>
+        </div>
+
+        <form id="surveyForm" class="survey-form">
+          <div class="form-group">
+            <label for="name">1. 이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 적어주세요" required />
+          </div>
+
+          <div class="form-group">
+            <label for="promise">2. 하나님께 올려드리는 짧고 굵은 다짐!</label>
+            <textarea
+              id="promise"
+              name="promise"
+              rows="4"
+              placeholder="짧고 진심 어린 다짐을 적어주세요"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">3. 활동가능시간</span>
+            <p class="time-guide">
+              가능한 시간을 자유롭게 여러 개 선택해 주세요.
+            </p>
+            <div class="time-selector-wrap">
+              <div class="time-grid-shell">
+                <div class="time-grid" id="timeGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">4. 전도 가능 목표(중복가능)</span>
+            <div class="chip-group">
+              <label class="chip">
+                <input type="checkbox" name="goals" value="센터인섬" />
+                <span>센터인섬</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="복음방인섬" />
+                <span>복음방인섬</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="만남" />
+                <span>만남</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="해외전도" />
+                <span>해외전도</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="잎사귀" />
+                <span>잎사귀</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="전도후원" />
+                <span>전도후원</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="goals" value="센터재수강" />
+                <span>센터재수강</span>
+              </label>
+            </div>
+          </div>
+
+          <input type="hidden" name="availableTimes" id="availableTimes" />
+
+          <div class="form-bottom">
+            <button class="primary-btn submit-btn" type="submit">제출하기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. 제출 후 페이지 -->
+    <section class="screen screen-complete" id="completeScreen">
+      <div class="complete-wrap">
+        <div class="complete-envelope" id="completeEnvelope">
+          <div class="complete-letter"></div>
+          <div class="complete-envelope-back"></div>
+          <div class="complete-envelope-front"></div>
+          <div class="complete-envelope-flap"></div>
+          <div class="stamp" id="stamp">제출 완료</div>
+        </div>
+
+        <h2 class="complete-title">소중한 응답이 전달되었어요</h2>
+        <p class="complete-text">함께할 발걸음을 응원합니다.</p>
+
+        <button class="secondary-btn" id="restartBtn" type="button">다시 작성하기</button>
+      </div>
+    </section>
+  </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
